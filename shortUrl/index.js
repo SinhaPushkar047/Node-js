@@ -1,7 +1,6 @@
 const express = require("express")
 
 const { connectDb } = require("./connection")
-const URL = require("./models/url")
 const app = express()
 
 const urlRoute = require("./route/index")
