@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapUrl</title>
+</head>
+<body>
+    <h1>SnapUrl</h1>
+    <% if(locals.id){%>
+    <p>URL Generated: http://localhost:8000/<%= id %></p>
+    <%} %>
+    <div>
+        <form action="/url" method="post">
+            <label for="link">Enter link</label>
+            <input type="" name="url" placeholder="https://example.com">
+            <button>Generate</button>
+        </form>
+    </div>
+</body>
+</html>
