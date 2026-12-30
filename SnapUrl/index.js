@@ -1,7 +1,7 @@
 const express = require("express")
 const path=require("path")
 const cookieParser=require('cookie-parser')
-const {restrictToLoggedInUser}=require('./middleware/auth')
+const {restrictToLoggedInUser, checkAuth}=require('./middleware/auth')
 const { connectDb } = require("./connection")
 const app = express()
 
@@ -29,7 +29,7 @@ app.get("/signup",signupInterface)
 app.use("/user",userRoute)
 app.use('/login',loginUser)
 app.use('/',restrictToLoggedInUser,homepage)
-app.use("/url",restrictToLoggedInUser, urlRoute)
+app.use("/url",checkAuth, urlRoute)
 app.use("/info/:shortId",getInfo)
 app.use("/:shortId", getUrlRoute)
 

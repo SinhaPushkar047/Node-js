@@ -21,7 +21,6 @@ async function loginPage(req,res){
     const userrr=await Login.findOne({email,password})
     if(!userrr) return res.redirect("/signup")
 
-    // Store the user that was actually found before redirecting after login.
     const sessionId=uuidv4()
     setUser(sessionId,userrr)
     res.cookie("uuid",sessionId)
