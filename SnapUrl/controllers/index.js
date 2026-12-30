@@ -1,25 +1,22 @@
 const { nanoid } = require("nanoid")
 const URL = require("../models/url")
-const e = require("express")
 
-async function generateShortUrl(req, res, next) {
-    try {
-        const body = req.body || {}
-        if (!body.url) {
-            return res.status(400).json({ error: "Url is required" })
-        }
-
-        const shortId = nanoid(8)
-        await URL.create({
-            shortId,
-            redirectUrl: body.url,
-            visitHistory: []
-        })
-
-        return res.status(201).render("home",{id:shortId});
-    } catch (error) {
-        return next(error)
+async function generateShortUrl(req, res) {
+    const body = req.body
+    if (!body.url) {
+        return res.status(400).json({ error: "Url is required" })
     }
+
+    const shortId = nanoid(8)
+    await URL.create({
+        shortId,
+        redirectUrl: body.url,
+        visitHistory: [],
+        createdBy:req.user._id
+    })
+    const urls = await URL.find({ createdBy: req.user._id })
+
+    return res.status(201).render("home", { id: shortId, urls })
 }
 
 async function displayUrl(req,res){
@@ -43,6 +40,12 @@ async function info(req,res){
 }
 
 async function homepage(req,res){
-    res.render("home")
+    const urls = await URL.find({ createdBy: req.user._id })
+    res.render("home", { urls })
 }
-module.exports = { generateShortUrl , displayUrl, info, homepage}
+
+async function loginInterface(req,res){
+    res.render("signup")
+}
+
+module.exports = { generateShortUrl , displayUrl, info, homepage, loginInterface}

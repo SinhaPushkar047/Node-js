@@ -1,5 +1,5 @@
 const express=require("express")
-const {homepage}=require("../controllers/index")
+const {homepage,loginInterface}=require("../controllers/index")
 
 const router=express.Router()
 
