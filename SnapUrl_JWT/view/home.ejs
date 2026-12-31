@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapUrl</title>
+</head>
+<body>
+    <h1>SnapUrl</h1>
+    <% if(locals.id){%>
+    <p>URL Generated: http://localhost:8000/<%= id %></p>
+    <%} %>
+    <div>
+        <form action="/url" method="post">
+            <label for="link">Enter link</label>
+            <input type="" name="url" placeholder="https://example.com">
+            <button>Generate</button>
+        </form>
+    </div>
+    <div>
+        <% if(locals.urls){%>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.no</th>
+                        <th>ShortId</th>
+                        <th>Redirect Link</th>
+                        <th>No. of Clicks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%urls.forEach((url,index)=>{%>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= url.shortId %></td>
+                            <td><%= url.redirectUrl %></td>
+                            <td><%= url.visitHistory.length %></td>
+                        </tr>
+                    <%})%>
+                </tbody>
+            </table>
+        <%} %>
+    </div>
+</body>
+</html>
